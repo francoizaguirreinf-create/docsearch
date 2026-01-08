@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocSearch Pro | General Document Search Engine</title>
+    <meta name="description" content="Search and find documents across multiple sources with our powerful search engine">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: "#e6f7ff",
+                            100: "#b3e0ff",
+                            200: "#80c9ff",
+                            300: "#4db2ff",
+                            400: "#1a9bff",
+                            500: "#0084e6",
+                            600: "#006db3",
+                            700: "#005680",
+                            800: "#003f4d",
+                            900: "#002833"
+                        },
+                        dark: {
+                            50: "#2a3b4d",
+                            100: "#243445",
+                            200: "#1e2d3d",
+                            300: "#182635",
+                            400: "#121f2d",
+                            500: "#0c1825",
+                            600: "#06111d",
+                            700: "#000a15",
+                            800: "#00030d",
+                            900: "#000005"
+                        }
+                    },
+                    fontFamily: {
+                        "inter": ["Inter", "sans-serif"]
+                    },
+                    animation: {
+                        "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                        "float": "float 6s ease-in-out infinite"
+                    },
+                    keyframes: {
+                        float: {
+                            "0%, 100%": { transform: "translateY(0px)" },
+                            "50%": { transform: "translateY(-20px)" }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+        }
+        
+        .search-shadow {
+            box-shadow: 0 20px 60px rgba(0, 132, 230, 0.15);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0c1825 0%, #121f2d 50%, #1e2d3d 100%);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg text-gray-100 font-inter">
+    <header class="glass-effect sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 flex items-center justify-center">
+                        <i class="fas fa-search text-white"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-white">DocSearch<span class="text-primary-300">Pro</span></h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-300 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("home")">Home</a>
+                    <a href="#" class="text-gray-300 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("advanced")">Advanced Search</a>
+                    <a href="#" class="text-gray-300 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("help")">Help</a>
+                    <a href="#" class="text-gray-300 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("about")">About</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:block px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 text-white transition-colors duration-200">
+                        <i class="fas fa-user mr-2"></i>Sign In
+                    </button>
+                    <button class="md:hidden text-gray-300 hover:text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-12">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    Search <span class="text-primary-300">Millions</span> of Documents
+                </h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Find PDFs, Word documents, spreadsheets, presentations, and more across the web
+                </p>
+            </div>
+            
+            <div class="bg-dark-300 rounded-2xl p-6 md:p-8 search-shadow">
+                <div class="mb-8">
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <button class="px-4 py-2 rounded-full bg-primary-600 text-white font-medium">
+                            <i class="fas fa-file-pdf mr-2"></i>PDF
+                        </button>
+                        <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                            <i class="fas fa-file-word mr-2"></i>Word
+                        </button>
+                        <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                            <i class="fas fa-file-excel mr-2"></i>Excel
+                        </button>
+                        <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                            <i class="fas fa-file-powerpoint mr-2"></i>PowerPoint
+                        </button>
+                        <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                            <i class="fas fa-file-alt mr-2"></i>Text
+                        </button>
+                        <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                            <i class="fas fa-images mr-2"></i>Images
+                        </button>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-primary-300">
+                            <i class="fas fa-search text-xl"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Search for documents, reports, presentations, or any file type..."
+                            class="w-full pl-12 pr-32 py-4 bg-dark-400 border border-dark-200 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-lg"
+                        >
+                        <div class="absolute right-2 top-1/2 transform -translate-y-1/2">
+                            <button id="searchButton" class="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-lg font-medium transition-all duration-200 transform hover:scale-105">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex justify-between items-center">
+                        <div class="flex items-center space-x-4">
+                            <label class="flex items-center space-x-2 text-gray-300">
+                                <input type="checkbox" class="rounded bg-dark-400 border-dark-200 text-primary-500 focus:ring-primary-500">
+                                <span>Search within documents</span>
+                            </label>
+                            <label class="flex items-center space-x-2 text-gray-300">
+                                <input type="checkbox" class="rounded bg-dark-400 border-dark-200 text-primary-500 focus:ring-primary-500">
+                                <span>Include previews</span>
+                            </label>
+                        </div>
+                        <button class="text-primary-300 hover:text-primary-200 transition-colors duration-200">
+                            <i class="fas fa-sliders-h mr-2"></i>Advanced Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl p-6 hover:bg-dark-200 transition-colors duration-200">
+                        <div class="w-12 h-12 rounded-lg bg-primary-500/20 flex items-center justify-center mb-4">
+                            <i class="fas fa-bolt text-primary-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Fast Search</h3>
+                        <p class="text-gray-400">Instant results across millions of indexed documents</p>
+                    </div>
+                    
+                    <div class="glass-effect rounded-xl p-6 hover:bg-dark-200 transition-colors duration-200">
+                        <div class="w-12 h-12 rounded-lg bg-primary-500/20 flex items-center justify-center mb-4">
+                            <i class="fas fa-filter text-primary-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Smart Filters</h3>
+                        <p class="text-gray-400">Filter by type, date, size, and source</p>
+                    </div>
+                    
+                    <div class="glass-effect rounded-xl p-6 hover:bg-dark-200 transition-colors duration-200">
+                        <div class="w-12 h-12 rounded-lg bg-primary-500/20 flex items-center justify-center mb-4">
+                            <i class="fas fa-shield-alt text-primary-300 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Secure</h3>
+                        <p class="text-gray-400">All searches are encrypted and private</p>
+                    </div>
+                </div>
+                
+                <div id="searchResults" class="hidden">
+                    <div class="border-t border-dark-200 pt-6">
+                        <h3 class="text-xl font-semibold text-white mb-4">Search Results</h3>
+                        <div id="resultsContainer" class="space-y-4">
+                            <!-- Results will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 mb-4">Popular searches:</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                        Annual Reports 2023
+                    </button>
+                    <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                        Research Papers
+                    </button>
+                    <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                        Business Templates
+                    </button>
+                    <button class="px-4 py-2 rounded-full glass-effect text-gray-300 hover:text-white hover:bg-dark-200 transition-colors duration-200">
+                        Technical Manuals
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark-700 mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary-400 to-primary-600 flex items-center justify-center">
+                            <i class="fas fa-search text-white text-sm"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">DocSearch<span class="text-primary-300">Pro</span></h3>
+                    </div>
+                    <p class="text-gray-400">
+                        The most powerful document search engine on the web. Find what you need, when you need it.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("advanced")">Advanced Search</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("api")">API Access</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("privacy")">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("terms")">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Document Types</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); filterByType("pdf")">PDF Documents</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); filterByType("word")">Word Documents</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); filterByType("excel")">Spreadsheets</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); filterByType("presentation")">Presentations</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Stay Updated</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="flex-grow px-4 py-2 bg-dark-600 border border-dark-500 rounded-l-lg text-white placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-primary-500">
+                        <button class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-r-lg transition-colors duration-200">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-dark-600 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 DocSearch Pro. All rights reserved. | <a href="#" class="hover:text-primary-300 transition-colors duration-200" onclick="event.preventDefault(); navigateTo("contact")">Contact Us</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Define data at the beginning
+        const documentTypes = [
+            { "id": "pdf", "label": "PDF", "icon": "fa-file-pdf", "color": "text-red-400" },
+            { "id": "word", "label": "Word", "icon": "fa-file-word", "color": "text-blue-400" },
+            { "id": "excel", "label": "Excel", "icon": "fa-file-excel", "color": "text-green-400" },
+            { "id": "powerpoint", "label": "PowerPoint", "icon": "fa-file-powerpoint", "color": "text-orange-400" },
+            { "id": "text", "label": "Text", "icon": "fa-file-alt", "color": "text-gray-400" },
+            { "id": "image", "label": "Image", "icon": "fa-images", "color": "text-purple-400" }
+        ];
+        
+        const sampleDocuments = [
+            {
+                "id": 1,
+                "title": "Annual Financial Report 2023",
+                "description": "Complete financial analysis and performance report for fiscal year 2023 with detailed revenue breakdown.",
+                "type": "pdf",
+                "size": "4.2 MB",
+                "date": "2023-12-15",
+                "source": "Corporate Database",
+                "preview": "https://picsum.photos/400/250?random=1"
+            },
+            {
+                "id": 2,
+                "title": "Market Research Analysis",
+                "description": "Comprehensive market research document covering industry trends and competitive analysis.",
+                "type": "word",
+                "size": "2.8 MB",
+                "date": "2023-11-22",
+                "source": "Research Institute",
+                "preview": "https://picsum.photos/400/250?random=2"
+            },
+            {
+                "id": 3,
+                "title": "Q4 Sales Performance Dashboard",
+                "description": "Interactive sales dashboard with charts and metrics for fourth quarter performance.",
+                "type": "excel",
+                "size": "3.5 MB",
+                "date": "2023-12-30",
+                "source": "Sales Department",
+                "preview": "https://picsum.photos/400/250?random=3"
+            },
+            {
+                "id": 4,
+                "title": "Product Launch Presentation",
+                "description": "Strategic presentation for upcoming product launch with marketing plan and timeline.",
+                "type": "powerpoint",
+                "size": "5.1 MB",
+                "date": "2024-01-10",
+                "source": "Marketing Team",
+                "preview": "https://picsum.photos/400/250?random=4"
+            },
+            {
+                "id": 5,
+                "title": "Technical Specifications Manual",
+                "description": "Detailed technical manual with specifications, diagrams, and installation guidelines.",
+                "type": "pdf",
+                "size": "6.7 MB",
+                "date": "2023-10-05",
+                "source": "Engineering Dept",
+                "preview": "https://picsum.photos/400/250?random=5"
+            },
+            {
+                "id": 6,
+                "title": "User Interface Design Mockups",
+                "description": "Collection of UI/UX design mockups and wireframes for mobile application.",
+                "type": "image",
+                "size": "8.3 MB",
+                "date": "2024-01-15",
+                "source": "Design Team",
+                "preview": "https://picsum.photos/400/250?random=6"
+            }
+        ];
+        
+        const popularSearches = [
+            "Annual Reports 2023",
+            "Research Papers",
+            "Business Templates",
+            "Technical Manuals",
+            "Legal Documents",
+            "Academic Papers",
+            "Project Plans",
+            "Budget Spreadsheets"
+        ];
+        
+        // Navigation function
+        function navigateTo(page) {
+            console.log("Navigating to:", page);
+            // In a real application, this would handle routing
+            alert("Navigation to " + page + " would occur in a full application");
+        }
+        
+        // Filter by document type
+        function filterByType(type) {
+            const searchInput = document.getElementById("searchInput");
+            searchInput.value = "type:" + type;
+            performSearch();
+        }
+        
+        // Perform search
+        function performSearch() {
+            const searchInput = document.getElementById("searchInput");
+            const searchTerm = searchInput.value.trim();
+            const searchResults = document.getElementById("searchResults");
+            const resultsContainer = document.getElementById("resultsContainer");
+            
+            if (!searchTerm) {
+                alert("Please enter a search term");
+                return;
+            }
+            
+            // Show results section
+            searchResults.classList.remove("hidden");
+            
+            // Clear previous results
+            resultsContainer.innerHTML = "";
+            
+            // Filter sample documents based on search term
+            const filteredDocs = sampleDocuments.filter(doc => 
+                doc.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                doc.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                doc.type.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            if (filteredDocs.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-search text-4xl text-gray-500 mb-4"></i>
+                        <h4 class="text-xl text-white mb-2">No documents found</h4>
+                        <p class="text-gray-400">Try different keywords or check your spelling</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Display results
+            filteredDocs.forEach(doc => {
+                const typeInfo = documentTypes.find(t => t.id === doc.type);
+                const resultElement = document.createElement("div");
+                resultElement.className = "glass-effect rounded-xl p-6 hover:bg-dark-200 transition-colors duration-200";
+                resultElement.innerHTML = `
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/4">
+                            <img 
+                                src="${doc.preview}" 
+                                alt="${doc.title}" 
+                                class="w-full h-48 object-cover rounded-lg"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="md:w-3/4">
+                            <div class="flex justify-between items-start mb-2">
+                                <h4 class="text-xl font-semibold text-white">${doc.title}</h4>
+                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-dark-400 text-gray-300">
+                                    ${doc.type.toUpperCase()}
+                                </span>
+                            </div>
+                            <p class="text-gray-300 mb-4">${doc.description}</p>
+                            <div class="flex flex-wrap gap-4 text-sm text-gray-400">
+                                <div class="flex items-center">
+                                    <i class="fas fa-database mr-2"></i>
+                                    <span>${doc.source}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file mr-2"></i>
+                                    <span>${doc.size}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-calendar mr-2"></i>
+                                    <span>${doc.date}</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex space-x-3">
+                                <button class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-eye mr-2"></i>Preview
+                                </button>
+                                <button class="px-4 py-2 glass-effect hover:bg-dark-300 text-gray-300 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-download mr-2"></i>Download
+                                </button>
+                                <button class="px-4 py-2 glass-effect hover:bg-dark-300 text-gray-300 rounded-lg transition-colors duration-200">
+                                    <i class="fas fa-share-alt mr-2"></i>Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                resultsContainer.appendChild(resultElement);
+            });
+            
+            // Scroll to results
+            searchResults.scrollIntoView({ behavior: "smooth" });
+        }
+        
+        // Initialize event listeners
+        document.addEventListener("DOMContentLoaded", function() {
+            const searchButton = document.getElementById("searchButton");
+            const searchInput = document.getElementById("searchInput");
+            
+            // Search button click
+            searchButton.addEventListener("click", performSearch);
+            
+            // Enter key in search input
+            searchInput.addEventListener("keypress", function(e) {
+                if (e.key === "Enter") {
+                    performSearch();
+                }
+            });
+            
+            // Popular search buttons
+            document.querySelectorAll(".popular-search").forEach(button => {
+                button.addEventListener("click", function() {
+                    searchInput.value = this.textContent.trim();
+                    performSearch();
+                });
+            });
+            
+            // Document type filter buttons
+            document.querySelectorAll(".type-filter").forEach(button => {
+                button.addEventListener("click", function() {
+                    const type = this.getAttribute("data-type");
+                    filterByType(type);
+                });
+            });
+            
+            // Make popular search buttons functional
+            const popularSearchButtons = document.querySelectorAll("footer button, main button");
+            popularSearchButtons.forEach(button => {
+                if (button.textContent.includes("Annual Reports") || 
+                    button.textContent.includes("Research Papers") ||
+                    button.textContent.includes("Business Templates") ||
+                    button.textContent.includes("Technical Manuals")) {
+                    button.addEventListener("click", function() {
+                        searchInput.value = this.textContent.trim();
+                        performSearch();
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
